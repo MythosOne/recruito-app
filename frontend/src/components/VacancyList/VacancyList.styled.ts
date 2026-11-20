@@ -68,7 +68,7 @@ export const VacancyListContainer = styled.ul<{ variant?: 'main' | 'profile' }>`
   flex-direction: column;
   align-items: center;
   width: 100%;
-  gap: ${({ variant }) => (variant === 'main' ? '20px' : '6px')};
+  gap: ${({ variant }) => (variant === 'main' ? '10px' : '6px')};
 
   padding: 10px;
 

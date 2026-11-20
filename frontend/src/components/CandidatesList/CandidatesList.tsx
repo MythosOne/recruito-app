@@ -9,16 +9,28 @@ import {
 
 type CandidatesListProps = {
   candidates: Candidate[];
-  onStatusChange: (candidateId: string, newStatus: "Approved" | "Rejected") => void;
+  currentPage: number;
+  onStatusChange: (
+    candidateId: string,
+    newStatus: 'Approved' | 'Rejected',
+  ) => void;
 };
 
-export const CandidatesList = ({ candidates, onStatusChange }: CandidatesListProps) => {
+export const CandidatesList = ({
+  candidates,
+  currentPage,
+  onStatusChange,
+}: CandidatesListProps) => {
   return (
     <CandidatesListContainer>
       <CandidatesListTitle>Candidates List</CandidatesListTitle>
-      <CandidatesListCard>
+      <CandidatesListCard key={currentPage}>
         {candidates.map((candidate) => (
-          <CandidateCard key={candidate.id} candidate={candidate} onStatusChange={onStatusChange} />
+          <CandidateCard
+            key={candidate.id}
+            candidate={candidate}
+            onStatusChange={onStatusChange}
+          />
         ))}
       </CandidatesListCard>
     </CandidatesListContainer>

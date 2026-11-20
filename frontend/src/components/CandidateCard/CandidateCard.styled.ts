@@ -4,7 +4,7 @@ import { theme } from '@/theme/theme';
 const {
   colors,
   shadows: { hoverShadow },
-  breakpoints: { mobile, tablet, desktop },
+  breakpoints: { tablet, desktop },
 } = theme;
 
 export const CandidateCardContainer = styled.li`
@@ -14,18 +14,18 @@ export const CandidateCardContainer = styled.li`
   justify-content: space-between;
   border: 1px solid #ccc;
   border-radius: 8px;
-  padding: 6px;
+  padding: 8px;
   /* margin: 16px; */
-  width: 340px;
+  width: clamp(320px, 90vw, 600px);
   height: 200px;
 
-  @media (min-width: ${tablet}) {
+  /* @media (min-width: ${tablet}) {
     min-width: 520px;
   }
 
   @media (min-width: ${desktop}) {
     min-width: 600px;
-  }
+  } */
 
   transition: box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1);
 
@@ -64,7 +64,9 @@ export const CandidateInfo = styled.div`
   flex-direction: column;
   justify-content: start;
   line-height: 1.4;
-  /* margin-top: 8px; */
+  height: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
 `;
 
 export const CandidateName = styled.h3`

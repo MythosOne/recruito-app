@@ -1,4 +1,16 @@
 import styled from '@emotion/styled';
+import { keyframes } from '@mui/system';
+
+const fadeIn = keyframes`
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+`;
 
 export const CandidatesListContainer = styled.div`
   display: flex;
@@ -18,6 +30,8 @@ export const CandidatesListCard = styled.ul`
   list-style: none;
   padding: 0;
   margin: 0;
+
+  animation: ${fadeIn} 500ms ease forwards;
 `;
 
 export const CandidatesListTitle = styled.h2`

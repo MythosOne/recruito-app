@@ -19,6 +19,7 @@ export const ModalContainer = styled.div`
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
+  width: clamp(300px, 90vw, 500px);
   display: flex;
   flex-direction: column;
   padding: 10px;

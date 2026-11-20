@@ -66,6 +66,7 @@ const CandidatesPage = () => {
       />
       <CandidatesList
         candidates={paginatedCandidates}
+        currentPage={currentPage}
         onStatusChange={handleStatusChange}
       />
       <PaginationControls
