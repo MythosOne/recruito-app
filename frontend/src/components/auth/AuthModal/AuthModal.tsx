@@ -1,4 +1,5 @@
 import { useState, useLayoutEffect } from 'react';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
 
 import { LoginForm } from '@/components/forms/LoginForm/LoginForm';
 import { RegisterForm } from '@/components/forms/RegisterForm/RegisterForm';
@@ -23,6 +24,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   const [currentMode, setCurrentMode] = useState<'login' | 'register' | null>(
     null,
   );
+
+  useEscapeKey(isOpen, () => closeModal());
 
   useLayoutEffect(() => {
     if (isOpen) {

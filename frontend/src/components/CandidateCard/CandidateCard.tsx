@@ -58,7 +58,7 @@ export const CandidateCard = ({
           </CandidateExperience>
           <CandidateLocation>Located in {location}</CandidateLocation>
         </CandidateInfo>
-        <StatusBlock>{status}</StatusBlock>
+          <StatusBlock>{status}</StatusBlock>
       </CandidateMainInfo>
 
       <CandidateActions>

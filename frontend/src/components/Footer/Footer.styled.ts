@@ -1,6 +1,9 @@
 import styled from '@emotion/styled';
 
 export const Section = styled.footer`
+  /* position: fixed;
+  bottom: 0;
+  left: 0; */
   box-sizing: border-box;
   display: flex;
   justify-content: center;

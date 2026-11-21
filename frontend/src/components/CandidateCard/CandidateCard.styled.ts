@@ -39,7 +39,8 @@ export const CandidateCardContainer = styled.li`
 export const CandidateMainInfo = styled.div`
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
+  /* width: 100%; */
 
   & > :last-child {
     margin-left: auto;
@@ -86,6 +87,8 @@ export const CandidateLocation = styled.p`
 `;
 
 export const StatusBlock = styled.span`
+  width: 30vw;
+  text-align: right;
   font-weight: bold;
   color: ${({ children }) => {
     switch (children) {
@@ -107,6 +110,7 @@ export const CandidateActions = styled.div`
   justify-content: flex-end;
   align-items: center;
   gap: 8px;
+  
 `;
 
 export const ExpandedInfo = styled.button`

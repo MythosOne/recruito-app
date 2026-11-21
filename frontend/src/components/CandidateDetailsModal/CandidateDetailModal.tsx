@@ -1,4 +1,7 @@
 import { useState, useLayoutEffect } from 'react';
+import { createPortal } from 'react-dom';
+import { useEscapeKey } from '@/hooks/useEscapeKey';
+
 import {
   ModalOverlay,
   ModalContainer,
@@ -45,6 +48,8 @@ export const CandidateDetailModal = ({
   const [isVisible, setIsVisible] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
 
+  useEscapeKey(isOpen, () => setIsOpen(false));
+
   useLayoutEffect(() => {
     if (isOpen) {
       setIsMounted(true);
@@ -68,7 +73,7 @@ export const CandidateDetailModal = ({
     candidateInfo: { firstName, lastName, position },
     expandedInfo: { email, phone, experience, skills, location, summary },
   } = candidate;
-  return (
+  return createPortal(
     <ModalOverlay visible={isVisible} onTransitionEnd={handleTransitionEnd}>
       <ModalContainer
         role="dialog"
@@ -94,6 +99,7 @@ export const CandidateDetailModal = ({
         </CandidateDetails>
         <CloseButton onClick={() => setIsOpen(false)}>Close</CloseButton>
       </ModalContainer>
-    </ModalOverlay>
+    </ModalOverlay>,
+    document.body,
   );
 };
