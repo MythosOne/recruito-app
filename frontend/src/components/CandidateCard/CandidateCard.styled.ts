@@ -16,16 +16,17 @@ export const CandidateCardContainer = styled.li`
   border-radius: 8px;
   padding: 8px;
   /* margin: 16px; */
-  width: clamp(320px, 90vw, 600px);
+  width: clamp(320px, 100%, 980px);
   height: 200px;
 
   /* @media (min-width: ${tablet}) {
     min-width: 520px;
-  }
+  }*/
 
   @media (min-width: ${desktop}) {
-    min-width: 600px;
-  } */
+    flex-direction: row;
+    height: 140px;
+  };
 
   transition: box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1);
 
@@ -41,6 +42,9 @@ export const CandidateMainInfo = styled.div`
   align-items: center;
   gap: 12px;
   /* width: 100%; */
+  @media (min-width: ${desktop}) {
+    width: 460px;
+  }
 
   & > :last-child {
     margin-left: auto;
@@ -65,7 +69,7 @@ export const CandidateInfo = styled.div`
   flex-direction: column;
   justify-content: start;
   line-height: 1.4;
-  height: 140px;
+  /* height: 140px; */
   overflow: hidden;
   text-overflow: ellipsis;
 `;
@@ -88,6 +92,12 @@ export const CandidateLocation = styled.p`
 
 export const StatusBlock = styled.span`
   width: 30vw;
+  @media (min-width: ${tablet}) {
+    width: 20vw;
+  }
+  @media (min-width: ${desktop}) {
+    width: 10vw;
+  }
   text-align: right;
   font-weight: bold;
   color: ${({ children }) => {
@@ -110,7 +120,6 @@ export const CandidateActions = styled.div`
   justify-content: flex-end;
   align-items: center;
   gap: 8px;
-  
 `;
 
 export const ExpandedInfo = styled.button`

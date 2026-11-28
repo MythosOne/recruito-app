@@ -1,5 +1,11 @@
 import styled from '@emotion/styled';
 import { keyframes } from '@mui/system';
+import { theme } from '@/theme/theme';
+
+const {
+  colors: { gray },
+  // breakpoints: { desktop },
+} = theme;
 
 const fadeIn = keyframes`
   from {
@@ -15,7 +21,8 @@ const fadeIn = keyframes`
 export const CandidatesListContainer = styled.div`
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
+  width: 100%;
   /* height: 68vh; */
   /* padding: 20px; */
   background-color: #f5f5f5;
@@ -27,6 +34,7 @@ export const CandidatesListCard = styled.ul`
   display: flex;
   flex-direction: column;
   gap: 10px;
+  width: 100%;
   list-style: none;
   padding: 0;
   margin: 0;
@@ -34,7 +42,7 @@ export const CandidatesListCard = styled.ul`
   animation: ${fadeIn} 500ms ease forwards;
 `;
 
-export const CandidatesListTitle = styled.h2`
-  font-size: 24px;
-  margin-bottom: 20px;
+export const CandidatesListTitle = styled.span`
+  font-size: 14px;
+  color: ${gray};
 `;

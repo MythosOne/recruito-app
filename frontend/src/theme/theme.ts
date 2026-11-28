@@ -34,8 +34,8 @@ export const theme = Object.freeze({
 
   breakpoints: {
     mobile: '360px',
-    tablet: '768px',
-    desktop: '1280px',
+    tablet: '767px',
+    desktop: '1279px',
   },
 
     shadows: {

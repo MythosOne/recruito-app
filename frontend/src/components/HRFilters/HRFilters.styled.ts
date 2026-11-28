@@ -1,7 +1,10 @@
 import styled from '@emotion/styled';
 import { theme } from '@/theme/theme';
 
-const { shadows } = theme;
+const {
+  shadows,
+  breakpoints: { tablet /*desktop */ },
+} = theme;
 
 export const HRFiltersContainer = styled.div`
   display: flex;
@@ -14,33 +17,49 @@ export const HRFiltersContainer = styled.div`
   /* box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1); */
 `;
 
-export const HRFiltersTitle = styled.h2`
-  margin: 0 auto;
-  font-size: 1.5rem;
-  color: #333;
-`;
+// export const HRFiltersTitle = styled.h2`
+//   margin: 0 auto;
+//   font-size: 1.5rem;
+//   color: #333;
+// `;
 
 export const FilterBlock = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10px;
+
+  @media (min-width: ${tablet}) {
+    /* width: 100%; */
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 10px;
+    gap: 20px;
+  }
 `;
 
 export const SearchField = styled.label`
   display: flex;
+  flex: 1;
+  min-width: 0;
   flex-direction: column;
   font-size: 14px;
 `;
 
 export const SearchInput = styled.input`
   box-sizing: border-box;
-  width: 280px;
+  width: 100%;
   height: 30px;
   border-radius: 8px;
   border: 1px solid var(--border-color);
   font-size: 14px;
   padding: 4px;
+  /* width: clamp(280px, 30%, 286px); */
+
+  @media (max-width: ${tablet}) {
+    width: 320px;
+  }
 
   transition: var(--animation-border-color);
 
@@ -53,18 +72,25 @@ export const SearchInput = styled.input`
 
 export const FilterFieldPosition = styled.label`
   display: flex;
+  flex: 1;
+  min-width: 0;
   flex-direction: column;
   font-size: 14px;
 `;
 
 export const PositionSelect = styled.select`
   box-sizing: border-box;
-  width: 280px;
+  width: 100%;
   height: 30px;
   border-radius: 8px;
   border: 1px solid var(--border-color);
   font-size: 14px;
   color: var(--text-secondary);
+  /* width: clamp(280px, 30%, 286px); */
+
+  @media (max-width: ${tablet}) {
+    width: 320px;
+  }
 
   transition: var(--animation-border-color);
 
@@ -77,18 +103,25 @@ export const PositionSelect = styled.select`
 
 export const FilterFieldStatus = styled.label`
   display: flex;
+  flex: 1;
+  min-width: 0;
   flex-direction: column;
   font-size: 14px;
 `;
 
 export const StatusSelect = styled.select`
   box-sizing: border-box;
-  width: 280px;
+  width: 100%;
   height: 30px;
   border-radius: 8px;
   border: 1px solid var(--border-color);
   font-size: 14px;
   color: var(--text-secondary);
+  /* width: clamp(280px, 30%, 286px); */
+
+  @media (max-width: ${tablet}) {
+    width: 320px;
+  }
 
   transition: var(--animation-border-color);
 
@@ -105,12 +138,11 @@ export const ResetFilterButton = styled.button`
   border-radius: 80px;
   border: none;
   background-color: #f4e041;
-  margin: 10px auto;
+  /* margin: 10px auto; */
 
   cursor: pointer;
 
-  transition:
-    var(--animation-button);
+  transition: var(--animation-button);
 
   &:hover,
   &:focus-visible {

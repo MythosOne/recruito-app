@@ -3,7 +3,7 @@ import { NavLink } from 'react-router-dom';
 import { theme } from '@/theme/theme';
 
 const {
-  breakpoints,
+  breakpoints: { tablet, desktop },
   colors: { primary, secondary },
   shadows: { hoverShadow },
 } = theme;
@@ -11,15 +11,21 @@ const {
 export const SidebarContainer = styled.section`
   grid-area: sidebar;
   display: none;
-  width: 250px;
-  height: 80vh;
+  box-sizing: border-box;
+  /* width: 160px; */
+  height: 100%;
   background-color: #f5f5f5;
-  padding: 20px;
+  padding: 10px;
   box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
   border: 1px solid #ccc;
 
-  @media screen and (min-width: ${breakpoints.tablet}) {
+  @media (min-width: ${tablet}) {
     display: block;
+    width: 180px;
+  }
+
+  @media (min-width: ${desktop}) {
+    width: 240px;
   }
 `;
 

@@ -9,6 +9,7 @@ import {
 
 type CandidatesListProps = {
   candidates: Candidate[];
+  filteredCandidates: Candidate[];
   currentPage: number;
   onStatusChange: (
     candidateId: string,
@@ -18,12 +19,14 @@ type CandidatesListProps = {
 
 export const CandidatesList = ({
   candidates,
+  filteredCandidates,
   currentPage,
   onStatusChange,
 }: CandidatesListProps) => {
+  
   return (
     <CandidatesListContainer>
-      <CandidatesListTitle>Candidates List</CandidatesListTitle>
+      <CandidatesListTitle>Found {filteredCandidates.length} candidates</CandidatesListTitle>
       <CandidatesListCard key={currentPage}>
         {candidates.map((candidate) => (
           <CandidateCard

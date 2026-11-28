@@ -4,6 +4,7 @@ const { breakpoints } = theme;
 
 export const HRDashboardContainer = styled.main`
   display: grid;
+  justify-content: center;
   /* gap: 1rem; */
   /* padding: 1rem; */
   /* margin: 0 auto; */
@@ -15,7 +16,7 @@ export const HRDashboardContainer = styled.main`
     'candidates-list'
     'pagination';
 
-  @media screen and (min-width: ${breakpoints.tablet}) {
+  @media (min-width: ${breakpoints.tablet}) {
     grid-template-areas:
       'title title'
       'sidebar hr-filters'

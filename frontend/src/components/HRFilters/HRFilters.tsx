@@ -5,7 +5,7 @@ import { type FiltersState, initialFiltersState } from '@/types/Filters';
 
 import {
   HRFiltersContainer,
-  HRFiltersTitle,
+  // HRFiltersTitle,
   FilterBlock,
   SearchField,
   SearchInput,
@@ -29,7 +29,7 @@ export const HRFilters = ({
 }: FilterControlsProps) => {
   const [searchInput, setSearchInput] = useState(filters.search);
   const [debouncedSearch] = useDebounce(searchInput, 300);
-  // console.log("Filters:", filters);
+  
   useEffect(() => {
     onFiltersChange({ ...filters, search: debouncedSearch });
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -49,7 +49,7 @@ export const HRFilters = ({
 
   return (
     <HRFiltersContainer>
-      <HRFiltersTitle>HR Filters</HRFiltersTitle>
+      {/* <HRFiltersTitle>HR Filters</HRFiltersTitle> */}
       <FilterBlock>
         <SearchField>
           Search candidates

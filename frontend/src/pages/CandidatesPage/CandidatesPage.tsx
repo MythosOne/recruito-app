@@ -7,7 +7,12 @@ import { HRFilters } from '@/components/HRFilters/HRFilters';
 import { CandidatesList } from '@/components/CandidatesList/CandidatesList';
 import { PaginationControls } from '@/components/PaginationControls/PaginationControls';
 
-import { CandidatesPageContainer } from './CandidatesPage.styled';
+import {
+  CandidatesPageContainer,
+  PageHeader,
+  PageTitle,
+  PageDescription,
+} from './CandidatesPage.styled';
 
 const ITEMS_PER_PAGE = 4;
 
@@ -59,21 +64,30 @@ const CandidatesPage = () => {
 
   return (
     <CandidatesPageContainer>
+      <PageHeader>
+        <PageTitle>Candidates</PageTitle>
+        <PageDescription>
+          List of all candidates and their applications
+        </PageDescription>
+      </PageHeader>
       <HRFilters
         filters={filters}
         onFiltersChange={handleFiltersChange}
         availablePositions={dataCandidatesPosition}
       />
       <CandidatesList
+        filteredCandidates={filteredCandidates}
         candidates={paginatedCandidates}
         currentPage={currentPage}
         onStatusChange={handleStatusChange}
       />
-      <PaginationControls
-        currentPage={currentPage}
-        totalPages={totalPages}
-        onPageChange={setCurrentPage}
-      />
+      {filteredCandidates.length > 0 && (
+        <PaginationControls
+          currentPage={currentPage}
+          totalPages={totalPages}
+          onPageChange={setCurrentPage}
+        />
+      )}
     </CandidatesPageContainer>
   );
 };
