@@ -1,4 +1,4 @@
-import{q as r,w as b,t as f,v as l,j as o,A as y,r as x,V as g}from"./index-D20b3fjv.js";import{T as V,n as C,b as j}from"./CandidateProfilePage.styled-DXZ85CmK.js";const T=r.form`
+import{q as r,w as b,t as f,v as l,j as o,A as y,r as x,V as g}from"./index-Cq0HChML.js";import{T as V,n as C,b as j}from"./CandidateProfilePage.styled-Cb4peG8Z.js";const T=r.form`
   display: flex;
   flex-direction: column;
   gap: 20px;
