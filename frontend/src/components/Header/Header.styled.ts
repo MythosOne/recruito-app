@@ -2,7 +2,7 @@ import styled from '@emotion/styled';
 
 import { theme } from '@/theme/theme';
 
-const { colors } = theme;
+const { colors, breakpoints: { tablet } } = theme;
 
 export const Section = styled.header`
   box-sizing: border-box;
@@ -19,6 +19,10 @@ export const Section = styled.header`
   align-items: center;
   margin: 0 auto;
   padding: 0 10px;
+
+  @media (min-width: ${tablet} ) {
+  padding: 0 30px;
+  };
 
   background-color: ${colors.white};
 `;

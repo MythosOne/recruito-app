@@ -14,7 +14,7 @@ import {
   PageDescription,
 } from './CandidatesPage.styled';
 
-const ITEMS_PER_PAGE = 4;
+const ITEMS_PER_PAGE = 6;
 
 const CandidatesPage = () => {
   const [currentPage, setCurrentPage] = useState(1);

@@ -11,7 +11,7 @@ export const HRFiltersContainer = styled.div`
   flex-direction: column;
   width: 100%;
   /* height: 100px; */
-  background-color: #f5f5f5;
+  background-color: inherit;
   /* border: 1px solid #ccc; */
   /* border-radius: 8px; */
   /* box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1); */

@@ -25,7 +25,7 @@ export const CandidatesListContainer = styled.div`
   width: 100%;
   /* height: 68vh; */
   /* padding: 20px; */
-  background-color: #f5f5f5;
+  background-color: inherit;
   /* border: 1px solid #ccc; */
   /* box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1); */
 `;

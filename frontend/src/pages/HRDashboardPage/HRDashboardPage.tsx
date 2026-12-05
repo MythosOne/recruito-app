@@ -8,7 +8,7 @@ import { ErrorPage } from '@/pages/ErrorPage/ErrorPage';
 
 import {
   HRDashboardContainer,
-  Title,
+  // Title,
   DashboardContent,
   Loader,
 } from './HRDashboardPage.styled';
@@ -23,7 +23,7 @@ const VacanciesPageLazy = lazy(
 const HRDashboard = () => {
   return (
     <HRDashboardContainer>
-      <Title>HR Dashboard Page</Title>
+      {/* <Title>HR Dashboard Page</Title> */}
       <Sidebar />
       <DashboardContent>
         <Suspense fallback={<Loader>Loading...</Loader>}>

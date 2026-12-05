@@ -5,14 +5,20 @@ const {
   colors,
   shadows: { hoverShadow },
   breakpoints: { tablet, desktop },
+  colors: { gray },
 } = theme;
 
-export const CandidateCardContainer = styled.li`
+export const CandidateListItem = styled.li`
+  box-sizing: border-box;
+  width: 100%;
+`;
+
+export const CandidateCardContainer = styled.article`
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  border: 1px solid #ccc;
+  border: 1px solid ${gray};
   border-radius: 8px;
   padding: 8px;
   /* margin: 16px; */
@@ -26,7 +32,7 @@ export const CandidateCardContainer = styled.li`
   @media (min-width: ${desktop}) {
     flex-direction: row;
     height: 140px;
-  };
+  }
 
   transition: box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1);
 
@@ -42,6 +48,7 @@ export const CandidateMainInfo = styled.div`
   align-items: center;
   gap: 12px;
   /* width: 100%; */
+
   @media (min-width: ${desktop}) {
     width: 460px;
   }
@@ -65,13 +72,17 @@ export const Avatar = styled.img`
 `;
 
 export const CandidateInfo = styled.div`
-  display: flex;
-  flex-direction: column;
+  /* display: flex;
+  flex-direction: column; */
+  min-width: 0;
   justify-content: start;
   line-height: 1.4;
   /* height: 140px; */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
   overflow: hidden;
-  text-overflow: ellipsis;
 `;
 
 export const CandidateName = styled.h3`
@@ -87,6 +98,8 @@ export const CandidateExperience = styled.p`
 `;
 
 export const CandidateLocation = styled.p`
+  overflow: hidden;
+  text-overflow: ellipsis;
   margin: 0;
 `;
 

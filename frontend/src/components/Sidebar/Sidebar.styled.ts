@@ -4,7 +4,7 @@ import { theme } from '@/theme/theme';
 
 const {
   breakpoints: { tablet, desktop },
-  colors: { primary, secondary },
+  colors: { primary, secondary,lightGray },
   shadows: { hoverShadow },
 } = theme;
 
@@ -14,10 +14,10 @@ export const SidebarContainer = styled.section`
   box-sizing: border-box;
   /* width: 160px; */
   height: 100%;
-  background-color: #f5f5f5;
+  background-color: var(--bg-color);
   padding: 10px;
-  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
-  border: 1px solid #ccc;
+  /* box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1); */
+  border-right: 1px solid ${lightGray};
 
   @media (min-width: ${tablet}) {
     display: block;

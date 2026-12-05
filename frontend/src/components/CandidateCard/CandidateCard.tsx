@@ -5,6 +5,7 @@ import type { Candidate } from '@/types/Candidate';
 import { CandidateDetailModal } from '../CandidateDetailsModal/CandidateDetailModal';
 
 import {
+  CandidateListItem,
   CandidateCardContainer,
   CandidateMainInfo,
   AvatarWrapper,
@@ -43,55 +44,57 @@ export const CandidateCard = ({
 
   const [isOpenInfo, setIsOpenInfo] = useState(false);
   return (
-    <CandidateCardContainer>
-      <CandidateMainInfo>
-        <AvatarWrapper>
-          <Avatar alt={`${firstName} ${lastName}`} src={avatarUrl} />
-        </AvatarWrapper>
-        <CandidateInfo>
-          <CandidateName>
-            {firstName} {lastName}
-          </CandidateName>
-          <CandidatePosition>{position}</CandidatePosition>
-          <CandidateExperience>
-            {experience} years of experience
-          </CandidateExperience>
-          <CandidateLocation>Located in {location}</CandidateLocation>
-        </CandidateInfo>
+    <CandidateListItem>
+      <CandidateCardContainer>
+        <CandidateMainInfo>
+          <AvatarWrapper>
+            <Avatar alt={`${firstName} ${lastName}`} src={avatarUrl} />
+          </AvatarWrapper>
+          <CandidateInfo>
+            <CandidateName>
+              {firstName} {lastName}
+            </CandidateName>
+            <CandidatePosition>{position}</CandidatePosition>
+            <CandidateExperience>
+              {experience} years of experience
+            </CandidateExperience>
+            <CandidateLocation>Located in {location}</CandidateLocation>
+          </CandidateInfo>
           <StatusBlock>{status}</StatusBlock>
-      </CandidateMainInfo>
+        </CandidateMainInfo>
 
-      <CandidateActions>
-        <ExpandedInfo
-          type="button"
-          aria-label={`View details of ${firstName} ${lastName}`}
-          onClick={() => setIsOpenInfo(true)}
-        >
-          <ViewDetailsIcon aria-hidden="true">⌄</ViewDetailsIcon>
-          View details
-        </ExpandedInfo>
+        <CandidateActions>
+          <ExpandedInfo
+            type="button"
+            aria-label={`View details of ${firstName} ${lastName}`}
+            onClick={() => setIsOpenInfo(true)}
+          >
+            <ViewDetailsIcon aria-hidden="true">⌄</ViewDetailsIcon>
+            View details
+          </ExpandedInfo>
 
-        <CandidateDetailModal
-          candidate={candidate}
-          isOpen={isOpenInfo}
-          setIsOpen={setIsOpenInfo}
-        />
+          <CandidateDetailModal
+            candidate={candidate}
+            isOpen={isOpenInfo}
+            setIsOpen={setIsOpenInfo}
+          />
 
-        <ApproveButton
-          type="button"
-          aria-label={`Approve ${firstName} ${lastName}`}
-          onClick={() => onStatusChange(candidate.id, 'Approved')}
-        >
-          Approve
-        </ApproveButton>
-        <RejectButton
-          type="button"
-          aria-label={`Reject ${firstName} ${lastName}`}
-          onClick={() => onStatusChange(candidate.id, 'Rejected')}
-        >
-          Reject
-        </RejectButton>
-      </CandidateActions>
-    </CandidateCardContainer>
+          <ApproveButton
+            type="button"
+            aria-label={`Approve ${firstName} ${lastName}`}
+            onClick={() => onStatusChange(candidate.id, 'Approved')}
+          >
+            Approve
+          </ApproveButton>
+          <RejectButton
+            type="button"
+            aria-label={`Reject ${firstName} ${lastName}`}
+            onClick={() => onStatusChange(candidate.id, 'Rejected')}
+          >
+            Reject
+          </RejectButton>
+        </CandidateActions>
+      </CandidateCardContainer>
+    </CandidateListItem>
   );
 };
