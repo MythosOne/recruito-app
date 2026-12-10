@@ -1,24 +1,21 @@
-import styled from '@emotion/styled';
-import { NavLink } from 'react-router-dom';
-import { theme } from '@/theme/theme';
+export const bottomNavigationStyle = {
+  position: 'fixed',
+  bottom: '20px',
+  left: '50%',
+  transform: 'translateX(-50%)',
+  width: 'max-content',
+  borderRadius: '50px',
+  backgroundColor: 'rgba(224, 221, 221, 0.5)',
+  zIndex: '1',
+  backdropFilter: 'blur(50px)',
+  '@media screen and (min-width: 767px)': {
+    display: 'none',
+    margin: '0',
+  },
+};
 
-const {
-  colors: { secondary },
-} = theme;
+export const bottomNavigationActionStyle = {
+  color: '#212121',
 
-export const SidebarNav = styled.nav``;
-export const SidebarList = styled.ul``;
-export const SidebarListItem = styled.li``;
-export const SidebarLink = styled(NavLink)`
-  display: inline-block;
-  text-decoration: none;
-  color: inherit;
-  transition:
-    font-weight 0.25s,
-    color 0.25s,
-    text-shadow 0.25s ease-in-out;
-
-  &:hover {
-    color: ${secondary};
-  }
-`;
+  '&:hover, &:focus-visible': { fontWeight: '500', color: '#2196f3' }, 
+};

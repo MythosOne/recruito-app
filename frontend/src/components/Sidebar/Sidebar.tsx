@@ -1,4 +1,5 @@
 import { dataRecruiter } from '@/data/dataRecruiter';
+import {dataNav} from '@/data/dataNav';
 import {
   SidebarContainer,
   SidebarUserInfo,
@@ -13,12 +14,7 @@ import {
 } from './Sidebar.styled';
 
 export const Sidebar = () => {
-  const navItems = [
-    { label: 'Candidates', to: '/hr-dashboard/candidates' },
-    { label: 'Vacancies', to: '/hr-dashboard/vacancies' },
-    { label: 'Applications', to: '/hr-dashboard/applications' },
-    { label: 'Settings', to: '/hr-dashboard/settings' },
-  ];
+  const navItems = dataNav;
 
   return (
     <SidebarContainer>
@@ -30,9 +26,9 @@ export const Sidebar = () => {
       </SidebarUserInfo>
       <SidebarNav aria-label="HR sections">
         <SidebarList>
-          {navItems.map(({ label, to }) => (
-            <SidebarListItem key={to}>
-              <SidebarLink to={to}>{label}</SidebarLink>
+          {navItems.map(({ nameItem, linkItem }) => (
+            <SidebarListItem key={linkItem}>
+              <SidebarLink to={linkItem}>{nameItem}</SidebarLink>
             </SidebarListItem>
           ))}
         </SidebarList>

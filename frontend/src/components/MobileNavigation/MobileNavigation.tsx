@@ -1,27 +1,44 @@
+import { useState,  type SyntheticEvent } from 'react';
+import BottomNavigation from '@mui/material/BottomNavigation';
+import BottomNavigationAction from '@mui/material/BottomNavigationAction';
+import { dataNav } from '@/data/dataNav';
+import { Link } from 'react-router-dom';
+
 import {
-  SidebarList,
-  SidebarListItem,
-  SidebarLink,
-  SidebarNav,
+  bottomNavigationStyle,
+  bottomNavigationActionStyle,
 } from './MobileNavigation.styled';
 
 export const MobileNavigation = () => {
-  const navItems = [
-    { label: 'Candidates', to: '/hr-dashboard/candidates' },
-    { label: 'Vacancies', to: '/hr-dashboard/vacancies' },
-    { label: 'Applications', to: '/hr-dashboard/applications' },
-    { label: 'Settings', to: '/hr-dashboard/settings' },
-  ];
+  const [value, setValue] = useState(0);
+
+  const navItems = dataNav;
+
+  const handleChange = (_event: SyntheticEvent, newValue: number) => {
+    setValue(newValue);
+  };
 
   return (
-    <SidebarNav aria-label="HR sections">
-      <SidebarList>
-        {navItems.map(({ label, to }) => (
-          <SidebarListItem key={to}>
-            <SidebarLink to={to}>{label}</SidebarLink>
-          </SidebarListItem>
-        ))}
-      </SidebarList>
-    </SidebarNav>
+    <>
+      <BottomNavigation
+        sx={bottomNavigationStyle}
+        value={value}
+        onChange={handleChange}
+      >
+        {navItems.map(({ id, nameItem, linkItem, icon }) => {
+          return (
+            <BottomNavigationAction
+              sx={bottomNavigationActionStyle}
+              key={id}
+              label={nameItem}
+              value={linkItem}
+              icon={icon}
+              component={Link}
+              to={linkItem}
+            />
+          );
+        })}
+      </BottomNavigation>
+    </>
   );
 };
