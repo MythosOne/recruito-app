@@ -34,6 +34,10 @@ export const ProfilePageContainer = styled.main`
   };
 `;
 
+// export const TitlePage = styled.h1`
+//   grid-area: title;
+// `;
+
 // export const ProfileCardArea = styled.div`
 //   grid-area: profile-card;
 

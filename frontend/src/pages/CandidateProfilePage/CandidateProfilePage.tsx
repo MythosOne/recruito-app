@@ -5,7 +5,7 @@ import { CandidateProfileCard } from '@/components/CandidateProfileCard/Candidat
 import { VacancyList } from '@/components/VacancyList/VacancyList';
 import { ApplicationStatusList } from '@/components/ApplicationStatusList/ApplicationStatusList';
 
-import { ProfilePageContainer,  TitlePage} from './CandidateProfilePage.styled';
+import { ProfilePageContainer,  /*TitlePage*/} from './CandidateProfilePage.styled';
 
 // import { vacancies } from '@/data/dataVacancies';
 import { applicationStatus } from '@/data/dataApplicationStatus';
@@ -29,7 +29,7 @@ const CandidateProfilePage = () => {
     const { vacancies } = context;
   return (
     <ProfilePageContainer>
-      <TitlePage>Candidate Profile</TitlePage>
+      {/* <TitlePage>Candidate Profile</TitlePage> */}
       <CandidateProfileCard /*onEdit={() => setIsEditing(!isEditing)}*/ user={defaultUser}/>
       {/* {isEditing && <EditProfileForm onEdit={() => setIsEditing(false)} />} */}
       <VacancyList vacancies={vacancies} variant="profile" />
