@@ -1,5 +1,5 @@
 import { Route, Routes } from 'react-router-dom';
-import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { Sidebar } from '@/components/Sidebar/Sidebar';
 import { MobileNavigation } from '@/components/MobileNavigation/MobileNavigation';
 import { ApplicationsPage } from '@/pages/ApplicationsPage/ApplicationsPage';

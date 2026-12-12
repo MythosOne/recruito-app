@@ -4,8 +4,6 @@ import { VacanciesList } from '@/components/VacanciesList/VacanciesList';
 import { VacanciesContext } from '@/utils/VacanciesContext';
 import type { Vacancy } from '@/types/Vacancy';
 
-import { TitlePage } from '../CandidateProfilePage/CandidateProfilePage.styled';
-
 const currentRecruiterId = 'recruiter-123';
 
 const VacanciesPage = () => {
@@ -23,7 +21,6 @@ const VacanciesPage = () => {
 
   return (
     <>
-      <TitlePage>Vacancies Page</TitlePage>
       <VacanciesForm
         onCreateVacancy={handleCreateVacancy}
         currentRecruiterId={currentRecruiterId}

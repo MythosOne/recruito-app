@@ -55,6 +55,7 @@ export const SearchInput = styled.input`
   border: 1px solid var(--border-color);
   font-size: 14px;
   padding: 4px;
+  color: var(--text-color);
   /* width: clamp(280px, 30%, 286px); */
 
   @media (max-width: ${tablet}) {

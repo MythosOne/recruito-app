@@ -1,7 +1,7 @@
 import { useContext } from 'react';
 import { VacanciesContext } from '@/utils/VacanciesContext';
 
-import { VacanciesListContainer, Title } from './VacanciesList.styled';
+import { VacanciesListContainer } from './VacanciesList.styled';
 import { VacanciesCard } from '../VacanciesCard.tsx/VacanciesCard';
 
 type VacanciesListProps = {
@@ -42,7 +42,7 @@ export const VacanciesList = ({ recruiterId }: VacanciesListProps) => {
 
   return (
     <VacanciesListContainer>
-      <Title>Vacancies List</Title>
+      {/* <Title>Vacancies List</Title> */}
       {recruitersVacancies.map((vacancy) => (
         <VacanciesCard
           key={vacancy.id}

@@ -8,8 +8,8 @@ export const VacanciesListContainer = styled.div`
   background-color: #f5f5f5;
 `;
 
-export const Title = styled.h2`
-  margin: 0;
-  font-size: 1.8rem;
-  color: #333;
-`;
+// export const Title = styled.h2`
+//   margin: 0;
+//   font-size: 1.8rem;
+//   color: #333;
+// `;
