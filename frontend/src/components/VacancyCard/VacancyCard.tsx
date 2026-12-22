@@ -2,7 +2,7 @@ import type { Vacancy } from '@/types/Vacancy';
 
 import {
   Card,
-  Logo,
+  /*Logo,*/
   JobInfo,
   Position,
   Company,
@@ -11,17 +11,23 @@ import {
   Tags,
   Tag,
   RespondedButton,
+  ClearVacanciesButton,
+  PublishVacanciesButton,
 } from './VacancyCard.styled';
 import { Tooltip } from '@mui/material';
 
 type VacancyCardProps = {
   vacancy: Vacancy;
-  variant?: 'main' | 'profile';
+  variant?: 'main' | 'profile' | 'publish';
+  onDeleteVacancy: (id: string) => void;
+  onPublishVacancy: (id: string) => void;
 };
 
 export const VacancyCard: React.FC<VacancyCardProps> = ({
   vacancy,
   variant = 'main',
+  onDeleteVacancy,
+  onPublishVacancy,
 }) => {
   const { position, company, location, employmentType, description, tags } =
     vacancy;
@@ -39,7 +45,7 @@ export const VacancyCard: React.FC<VacancyCardProps> = ({
           <Tags>
             {tags.map((tag) => (
               <Tag key={tag}>{tag}</Tag>
-            ))}
+            ))}ˇ
           </Tags>
         </>
       ) : (
@@ -59,12 +65,25 @@ export const VacancyCard: React.FC<VacancyCardProps> = ({
 
   return (
     <Card variant={variant}>
-      {variant === 'profile' && <Logo src="/logo.png" alt="Company Logo" />}
+      {/* {variant === 'profile' && <Logo src="/logo.png" alt="Company Logo" />} */}
       {variant === 'main' ? content : <JobInfo>{content}</JobInfo>}
       {variant === 'profile' && (
         <RespondedButton onClick={() => console.log('Responded')}>
           Responded
         </RespondedButton>
+      )}
+      {variant === 'publish' && (
+        <>
+          <ClearVacanciesButton onClick={() => onDeleteVacancy(vacancy.id)}>
+            Clear Vacancies
+          </ClearVacanciesButton>
+          <PublishVacanciesButton
+            onClick={() => onPublishVacancy(vacancy.id)}
+            disabled={vacancy.status === 'published'}
+          >
+            {vacancy.status === 'published' ? 'Published' : 'Publish Vacancy'}
+          </PublishVacanciesButton>
+        </>
       )}
     </Card>
   );

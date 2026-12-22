@@ -1,9 +1,14 @@
 import styled from '@emotion/styled';
 import { theme } from '@/theme/theme';
 
-const { breakpoints, shadows: {hoverShadow} } = theme;
+const {
+  breakpoints,
+  shadows: { hoverShadow },
+} = theme;
 
-export const Card = styled.article<{ variant?: 'main' | 'profile' }>`
+export const Card = styled.article<{
+  variant?: 'main' | 'profile' | 'publish';
+}>`
   display: flex;
   flex-direction: ${({ variant }) => (variant === 'main' ? 'column' : 'row')};
   justify-content: center;
@@ -25,7 +30,7 @@ export const Card = styled.article<{ variant?: 'main' | 'profile' }>`
     border 250ms,
     box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1); */
 
-    transition: box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1);
 
   /* &:hover,
   &:focus-visible {
@@ -34,7 +39,7 @@ export const Card = styled.article<{ variant?: 'main' | 'profile' }>`
     box-shadow: ${hoverShadow};
   } */
 
-    &:hover,
+  &:hover,
   &:focus-visible {
     border: 1px solid #f5cc66;
     box-shadow: ${hoverShadow};
@@ -59,13 +64,13 @@ export const JobInfo = styled.div`
   gap: 4px;
 `;
 
-export const Logo = styled.img`
-  grid-area: logo;
-  width: clamp(80px, 15vw, 120px);
-  height: clamp(80px, 15vh, 120px);
-  border-radius: 6px;
-  border: 2px solid #a2a2a2;
-`;
+// export const Logo = styled.img`
+//   grid-area: logo;
+//   width: clamp(80px, 15vw, 120px);
+//   height: clamp(80px, 15vh, 120px);
+//   border-radius: 6px;
+//   border: 2px solid #a2a2a2;
+// `;
 
 export const Position = styled.h3`
   font-size: 24px;
@@ -107,5 +112,39 @@ export const RespondedButton = styled.button`
 
   &:hover {
     background-color: #e0b35c;
+  }
+`;
+
+export const ClearVacanciesButton = styled.button`
+  padding: 6px 12px;
+  background-color: #f5cc66;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #fff;
+
+  &:hover {
+    background-color: #e0b35c;
+  }
+`;
+
+export const PublishVacanciesButton = styled.button`
+  padding: 6px 12px;
+  background-color: #4caf50;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #fff;
+
+  &:hover {
+    background-color: #45a049;
+  }
+
+  &:disabled {
+    background-color: #d3d3d3;
+    cursor: not-allowed;
+    box-shadow: none;
   }
 `;

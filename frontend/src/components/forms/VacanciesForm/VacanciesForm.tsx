@@ -121,6 +121,9 @@ export const VacanciesForm = ({
       <TextFieldStyled
         name="description"
         label="Description"
+        multiline
+        minRows={5}
+        maxRows={7}
         placeholder="Enter job description"
         value={formik.values.description}
         onChange={formik.handleChange}
@@ -131,6 +134,9 @@ export const VacanciesForm = ({
       <TextFieldStyled
         name="tags"
         label="Tags"
+        multiline
+        minRows={2}
+        maxRows={3}
         placeholder="Enter tags (comma separated)"
         value={formik.values.tags}
         onChange={formik.handleChange}

@@ -5,7 +5,7 @@ export const VacanciesListContainer = styled.div`
   flex-direction: column;
   gap: 20px;
   padding: 20px;
-  background-color: #f5f5f5;
+  /* background-color: #f5f5f5; */
 `;
 
 // export const Title = styled.h2`

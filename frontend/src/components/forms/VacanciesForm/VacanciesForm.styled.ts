@@ -4,6 +4,7 @@ import { TextField } from '@mui/material';
 export const VacanciesFormContainer = styled.form`
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 10px;
   padding: 0 20px;
   background-color: #f9f9f9;
@@ -18,6 +19,8 @@ export const HeadForm = styled.h2`
 `;
 
 export const TextFieldStyled = styled(TextField)`
+  min-width: 340px;
+  max-width: 500px;
   & .MuiInputLabel-root {
     /* border: 1px solid var(--border-color); */
     color: #7e7e7e;

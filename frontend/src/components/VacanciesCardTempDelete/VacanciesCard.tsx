@@ -1,6 +1,6 @@
 import {
   VacanciesCardContainer,
-  VacancyTitle,
+  /*VacancyTitle,*/
   Position,
   Company,
   Location,
@@ -33,7 +33,7 @@ export const VacanciesCard: React.FC<VacancyCardProps> = ({
   } = vacancy;
   return (
     <VacanciesCardContainer>
-      <VacancyTitle>Vacancy Title</VacancyTitle>
+      {/* <VacancyTitle>Vacancy Title</VacancyTitle> */}
       <Position>{position}</Position>
       <Company>{company}</Company>
       <Location>{location}</Location>

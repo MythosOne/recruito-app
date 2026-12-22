@@ -1,4 +1,9 @@
-import { FormActions, FormField, FormSubmit, VacancyFormElement } from './VacancyForm.styled';
+import {
+  FormActions,
+  FormField,
+  FormSubmit,
+  VacancyFormElement,
+} from './VacancyForm.styled';
 
 export const VacancyForm = () => {
   return (

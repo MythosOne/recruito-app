@@ -1,6 +1,8 @@
 import { theme } from '@/theme/theme';
 import styled from '@emotion/styled';
-const { breakpoints } = theme;
+const {
+  breakpoints: { tablet, desktop },
+} = theme;
 
 export const HRDashboardContainer = styled.main`
   display: grid;
@@ -16,7 +18,7 @@ export const HRDashboardContainer = styled.main`
     'candidates-list'
     'pagination';
 
-  @media (min-width: ${breakpoints.tablet}) {
+  @media (min-width: ${tablet}) {
     grid-template-areas:
       /* 'title title' */
       'sidebar hr-filters'
@@ -33,8 +35,15 @@ export const HRDashboardContainer = styled.main`
 // `;
 
 export const DashboardContent = styled.section`
-  /* margin: 0 40px 0 300px; */
+  margin: 0 auto;
   /* padding: 10px; */
+  @media (min-width: ${tablet}) {
+    width: 600px;
+  }
+
+  @media (min-width: ${desktop}) {
+    width: 800px;
+  }
 `;
 
 export const Loader = styled.div``;

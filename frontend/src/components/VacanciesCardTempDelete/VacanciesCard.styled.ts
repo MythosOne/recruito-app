@@ -68,10 +68,10 @@ export const VacanciesCardContainer = styled.div`
 // `;
 // `;
 
-export const VacancyTitle = styled.h3`
-  margin: 0;
-  font-size: 1.5rem;
-`;
+// export const VacancyTitle = styled.h3`
+//   margin: 0;
+//   font-size: 1.5rem;
+// `;
 
 export const Position = styled.p`
   margin: 4px 0;
