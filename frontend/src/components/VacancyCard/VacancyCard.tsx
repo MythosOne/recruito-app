@@ -16,19 +16,30 @@ import {
 } from './VacancyCard.styled';
 import { Tooltip } from '@mui/material';
 
-type VacancyCardProps = {
-  vacancy: Vacancy;
-  variant?: 'main' | 'profile' | 'publish';
-  onDeleteVacancy: (id: string) => void;
-  onPublishVacancy: (id: string) => void;
-};
+// type VacancyCardProps = {
+//   vacancy: Vacancy;
+//   variant?: 'main' | 'profile' | 'publish';
+//   onDeleteVacancy: (id: string) => void;
+//   onPublishVacancy: (id: string) => void;
+// };
 
-export const VacancyCard: React.FC<VacancyCardProps> = ({
-  vacancy,
-  variant = 'main',
-  onDeleteVacancy,
-  onPublishVacancy,
-}) => {
+type VacancyCardProps =
+  | {
+      vacancy: Vacancy;
+      variant: 'main' | 'profile';
+      onDeleteVacancy?: never;
+      onPublishVacancy?: never;
+    }
+  | {
+      vacancy: Vacancy;
+      variant: 'publish';
+      onDeleteVacancy: (id: string) => void;
+      onPublishVacancy: (id: string) => void;
+    };
+
+export const VacancyCard: React.FC<VacancyCardProps> = (props) => {
+  const { vacancy } = props;
+  const variant = props.variant;
   const { position, company, location, employmentType, description, tags } =
     vacancy;
 
@@ -45,7 +56,8 @@ export const VacancyCard: React.FC<VacancyCardProps> = ({
           <Tags>
             {tags.map((tag) => (
               <Tag key={tag}>{tag}</Tag>
-            ))}ˇ
+            ))}
+            ˇ
           </Tags>
         </>
       ) : (
@@ -74,11 +86,13 @@ export const VacancyCard: React.FC<VacancyCardProps> = ({
       )}
       {variant === 'publish' && (
         <>
-          <ClearVacanciesButton onClick={() => onDeleteVacancy(vacancy.id)}>
+          <ClearVacanciesButton
+            onClick={() => props.onDeleteVacancy(vacancy.id)}
+          >
             Clear Vacancies
           </ClearVacanciesButton>
           <PublishVacanciesButton
-            onClick={() => onPublishVacancy(vacancy.id)}
+            onClick={() => props.onPublishVacancy(vacancy.id)}
             disabled={vacancy.status === 'published'}
           >
             {vacancy.status === 'published' ? 'Published' : 'Publish Vacancy'}

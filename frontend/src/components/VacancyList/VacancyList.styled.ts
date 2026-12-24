@@ -26,7 +26,7 @@ const fadeIn = keyframes`
 //   }
 // `;
 
-export const VacancySection = styled.section<{ variant?: 'main' | 'profile' }>`
+export const VacancySection = styled.section<{ variant?: 'main' | 'profile' | 'publish' }>`
   grid-area: vacancy-list;
   /* overflow: auto; */
   height: ${({ variant }) => (variant === 'profile' ? '440px' : null)};
@@ -44,7 +44,7 @@ export const VacancySection = styled.section<{ variant?: 'main' | 'profile' }>`
 `;
 
 export const VacancySectionHeader = styled.div<{
-  variant?: 'main' | 'profile';
+  variant?: 'main' | 'profile' | 'publish';
 }>`
   width: 100%;
   border-bottom: ${({ variant }) =>
@@ -53,7 +53,7 @@ export const VacancySectionHeader = styled.div<{
     variant === 'profile' ? '#f4e041' : null};
 `;
 
-export const VacancySectionTitle = styled.h2<{ variant?: 'main' | 'profile' }>`
+export const VacancySectionTitle = styled.h2<{ variant?: 'main' | 'profile' | 'publish' }>`
   /* border-bottom: 2px solid #f5cc66;
   background-color: #f4e041; */
   margin: 0;
@@ -62,7 +62,7 @@ export const VacancySectionTitle = styled.h2<{ variant?: 'main' | 'profile' }>`
   text-align: ${({ variant }) => (variant === 'main' ? 'center' : null)};
 `;
 
-export const VacancyListContainer = styled.ul<{ variant?: 'main' | 'profile' }>`
+export const VacancyListContainer = styled.ul<{ variant?: 'main' | 'profile' | 'publish' }>`
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
