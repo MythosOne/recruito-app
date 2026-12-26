@@ -27,13 +27,13 @@ import { Tooltip } from '@mui/material';
 type VacancyCardProps =
   | {
       vacancy: Vacancy;
-      variant: 'main' | 'profile';
+      variant: 'home' | 'candidate';
       onDeleteVacancy?: never;
       onPublishVacancy?: never;
     }
   | {
       vacancy: Vacancy;
-      variant: 'publish';
+      variant: 'dashboard';
       onDeleteVacancy: (id: string) => void;
       onPublishVacancy: (id: string) => void;
     };
@@ -52,7 +52,7 @@ export const VacancyCard: React.FC<VacancyCardProps> = (props) => {
       <Location>
         {location} • {employmentType}
       </Location>
-      {variant === 'main' ? (
+      {variant === 'home' ? (
         <>
           <Description>{description}</Description>
           <Tags>
@@ -81,13 +81,13 @@ export const VacancyCard: React.FC<VacancyCardProps> = (props) => {
   return (
     <VacancyCardItem variant={variant}>
       {/* {variant === 'profile' && <Logo src="/logo.png" alt="Company Logo" />} */}
-      {variant === 'main' ? content : <JobInfo>{content}</JobInfo>}
-      {variant === 'profile' && (
+      {variant === 'home' ? content : <JobInfo>{content}</JobInfo>}
+      {variant === 'candidate' && (
         <RespondedButton onClick={() => console.log('Responded')}>
           Responded
         </RespondedButton>
       )}
-      {variant === 'publish' && (
+      {variant === 'dashboard' && (
         <>
           <ClearVacancyButton
             onClick={() => props.onDeleteVacancy(vacancy.id)}

@@ -9,17 +9,17 @@ const {
 // export const VacancyCardListItem = styled.li``;
 
 export const VacancyCardItem = styled.article<{
-  variant?: 'main' | 'profile' | 'publish';
+  variant?: 'home' | 'candidate' | 'dashboard';
 }>`
   display: flex;
-  flex-direction: ${({ variant }) => (variant === 'main' ? 'column' : 'row')};
+  flex-direction: ${({ variant }) => (variant === 'home' ? 'column' : 'row')};
   justify-content: center;
   align-items: center;
   gap: 6px;
   padding: 5px;
 
   width: ${({ variant }) =>
-    variant === 'main'
+    variant === 'home'
       ? 'clamp(320px, 90vw, 880px)'
       : 'clamp(320px, 60vw, 680px)'};
   height: 150px;
@@ -36,7 +36,7 @@ export const VacancyCardItem = styled.article<{
 
   /* &:hover,
   &:focus-visible {
-    ${({ variant }) => variant === 'main' && 'transform: scale(1.02);'}
+    ${({ variant }) => variant === 'home' && 'transform: scale(1.02);'}
     border: 2px solid #f5cc66;
     box-shadow: ${hoverShadow};
   } */

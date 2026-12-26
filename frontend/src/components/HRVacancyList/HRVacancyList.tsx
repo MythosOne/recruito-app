@@ -53,7 +53,7 @@ export const VacanciesList = ({ recruiterId }: VacanciesListProps) => {
           <VacancyCard
             key={vacancy.id}
             vacancy={vacancy}
-            variant="publish"
+            variant="dashboard"
             onDeleteVacancy={handleDeleteVacancy}
             onPublishVacancy={handlePublishVacancy}
           />

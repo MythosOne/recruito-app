@@ -8,6 +8,6 @@ export interface Vacancy {
   description: string;
   tags: string[];
   createdAt: string;
-  variant?: "main" | "profile" | "publish";
+  variant?: "home" | "candidate" | "dashboard";
   status: 'draft' | 'published';
 }
