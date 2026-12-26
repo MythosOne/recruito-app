@@ -4,13 +4,13 @@ import { theme } from '@/theme/theme';
 const { shadows } = theme;
 
 type ButtonProps = {
-  variant?: 'signIn' | 'signUp' | 'login' | 'register' | 'submit' | 'logout';
+  variant?: 'signIn' | 'signUp' | 'login' | 'register' | 'create' | 'logout';
   disabled?: boolean;
 };
 
 export const Button = styled.button<ButtonProps>`
-  /* width: ${({ variant }) => (variant === 'signUp' ? '150px' : '100px')}; */
-  width: 100px;
+  width: ${({ variant }) => (variant === 'create' ? '150px' : '100px')};
+  /* width: 100px; */
   height: 34px;
   border-radius: 80px;
   border: none;

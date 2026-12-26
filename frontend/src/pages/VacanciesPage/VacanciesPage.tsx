@@ -1,6 +1,6 @@
 import { useContext } from 'react';
-import { VacanciesForm } from '@/components/forms/VacanciesForm/VacanciesForm';
-import { VacanciesList } from '@/components/VacanciesList/VacanciesList';
+import { VacanciesForm } from '@/components/forms/VacancyForm/VacancyForm';
+import { VacanciesList } from '@/components/HRVacancyList/HRVacancyList';
 import { VacanciesContext } from '@/utils/VacanciesContext';
 import type { Vacancy } from '@/types/Vacancy';
 

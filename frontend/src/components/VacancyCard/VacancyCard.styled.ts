@@ -6,7 +6,9 @@ const {
   shadows: { hoverShadow },
 } = theme;
 
-export const Card = styled.article<{
+// export const VacancyCardListItem = styled.li``;
+
+export const VacancyCardItem = styled.article<{
   variant?: 'main' | 'profile' | 'publish';
 }>`
   display: flex;
@@ -115,7 +117,7 @@ export const RespondedButton = styled.button`
   }
 `;
 
-export const ClearVacanciesButton = styled.button`
+export const ClearVacancyButton = styled.button`
   padding: 6px 12px;
   background-color: #f5cc66;
   border: none;
@@ -129,7 +131,7 @@ export const ClearVacanciesButton = styled.button`
   }
 `;
 
-export const PublishVacanciesButton = styled.button`
+export const PublishVacancyButton = styled.button`
   padding: 6px 12px;
   background-color: #4caf50;
   border: none;

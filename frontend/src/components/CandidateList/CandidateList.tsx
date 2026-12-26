@@ -5,7 +5,7 @@ import {
   CandidatesListContainer,
   CandidatesListCard,
   CandidatesListTitle,
-} from './CandidatesList.styled';
+} from './CandidateList.styled';
 
 type CandidatesListProps = {
   candidates: Candidate[];

@@ -3,7 +3,7 @@ import { Button } from './ActionButton.styled';
 
 interface ActionButtonProps {
   type: 'button' | 'submit';
-  variant?: 'signIn' | 'signUp' | 'login' | 'register' | 'submit' | 'logout';
+  variant?: 'signIn' | 'signUp' | 'login' | 'register' | 'create' | 'logout';
   onClick?: () => void;
   disabled?: boolean;
   children: React.ReactNode;

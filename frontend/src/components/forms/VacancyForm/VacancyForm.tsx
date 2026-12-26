@@ -6,7 +6,7 @@ import {
   VacanciesFormContainer,
   HeadForm,
   TextFieldStyled,
-} from './VacanciesForm.styled';
+} from './VacancyForm.styled';
 import { ActionButton } from '../../ui/Button/ActionButton';
 import type { Vacancy } from '@/types/Vacancy';
 
@@ -146,10 +146,10 @@ export const VacanciesForm = ({
       />
       <ActionButton
         type="submit"
-        variant="submit"
+        variant="create"
         disabled={!formik.isValid || !formik.dirty}
       >
-        CReate Vacancy
+        Create Vacancy
       </ActionButton>
     </VacanciesFormContainer>
   );

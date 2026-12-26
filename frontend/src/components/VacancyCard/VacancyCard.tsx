@@ -1,7 +1,8 @@
 import type { Vacancy } from '@/types/Vacancy';
 
 import {
-  Card,
+  // VacancyCardListItem,
+  VacancyCardItem,
   /*Logo,*/
   JobInfo,
   Position,
@@ -11,8 +12,8 @@ import {
   Tags,
   Tag,
   RespondedButton,
-  ClearVacanciesButton,
-  PublishVacanciesButton,
+  ClearVacancyButton,
+  PublishVacancyButton,
 } from './VacancyCard.styled';
 import { Tooltip } from '@mui/material';
 
@@ -44,6 +45,7 @@ export const VacancyCard: React.FC<VacancyCardProps> = (props) => {
     vacancy;
 
   const content = (
+    // <VacancyCardListItem>
     <>
       <Position>{position}</Position>
       <Company>{company}</Company>
@@ -72,11 +74,12 @@ export const VacancyCard: React.FC<VacancyCardProps> = (props) => {
           </Tags>
         </>
       )}
+      {/* </VacancyCardListItem> */}
     </>
   );
 
   return (
-    <Card variant={variant}>
+    <VacancyCardItem variant={variant}>
       {/* {variant === 'profile' && <Logo src="/logo.png" alt="Company Logo" />} */}
       {variant === 'main' ? content : <JobInfo>{content}</JobInfo>}
       {variant === 'profile' && (
@@ -86,19 +89,19 @@ export const VacancyCard: React.FC<VacancyCardProps> = (props) => {
       )}
       {variant === 'publish' && (
         <>
-          <ClearVacanciesButton
+          <ClearVacancyButton
             onClick={() => props.onDeleteVacancy(vacancy.id)}
           >
-            Clear Vacancies
-          </ClearVacanciesButton>
-          <PublishVacanciesButton
+            Clear Vacancy
+          </ClearVacancyButton>
+          <PublishVacancyButton
             onClick={() => props.onPublishVacancy(vacancy.id)}
             disabled={vacancy.status === 'published'}
           >
             {vacancy.status === 'published' ? 'Published' : 'Publish Vacancy'}
-          </PublishVacanciesButton>
+          </PublishVacancyButton>
         </>
       )}
-    </Card>
+    </VacancyCardItem>
   );
 };

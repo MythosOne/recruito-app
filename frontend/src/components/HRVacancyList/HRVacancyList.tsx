@@ -1,7 +1,10 @@
 import { useContext } from 'react';
 import { VacanciesContext } from '@/utils/VacanciesContext';
 
-import { VacanciesListContainer } from './VacanciesList.styled';
+import {
+  VacancyListContainer,
+  VacancyListItem,
+} from './HRVacancyList.styled';
 import { VacancyCard } from '../VacancyCard/VacancyCard';
 // import { VacanciesCard } from '../VacanciesCard.tsx/VacanciesCard';
 
@@ -42,18 +45,20 @@ export const VacanciesList = ({ recruiterId }: VacanciesListProps) => {
   };
 
   return (
-    <VacanciesListContainer>
+    <VacancyListContainer>
       {/* <Title>Vacancies List</Title> */}
+
       {recruitersVacancies.map((vacancy) => (
-        //
-        <VacancyCard
-          key={vacancy.id}
-          vacancy={vacancy}
-          variant='publish'
-          onDeleteVacancy={handleDeleteVacancy}
-          onPublishVacancy={handlePublishVacancy}
-        />
+        <VacancyListItem key={vacancy.id}>
+          <VacancyCard
+            key={vacancy.id}
+            vacancy={vacancy}
+            variant="publish"
+            onDeleteVacancy={handleDeleteVacancy}
+            onPublishVacancy={handlePublishVacancy}
+          />
+        </VacancyListItem>
       ))}
-    </VacanciesListContainer>
+    </VacancyListContainer>
   );
 };

@@ -2,7 +2,7 @@ import { useContext } from 'react';
 import { VacanciesContext } from '@/utils/VacanciesContext';
 import { CandidateProfileCard } from '@/components/CandidateProfileCard/CandidateProfileCard';
 // import { EditProfileForm } from '@/components/forms/ProfileForm/EditProfileForm';
-import { VacancyList } from '@/components/VacancyList/VacancyList';
+import { VacancyList } from '@/components/HomeVacancyList/HomeVacancyList';
 import { ApplicationStatusList } from '@/components/ApplicationStatusList/ApplicationStatusList';
 
 import { ProfilePageContainer,  /*TitlePage*/} from './CandidateProfilePage.styled';

@@ -1,7 +1,7 @@
 import { useContext } from 'react';
 import { VacanciesContext } from '@/utils/VacanciesContext';
 import { HeroSection } from '@/components/HeroSection/HeroSection';
-import { VacancyList } from '@/components/VacancyList/VacancyList';
+import { VacancyList } from '@/components/HomeVacancyList/HomeVacancyList';
 
 import { HomePageContainer } from './HomePage.styled';
 

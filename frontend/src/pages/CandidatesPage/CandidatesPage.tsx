@@ -4,7 +4,7 @@ import { candidates as initialCandidates } from '@/data/dataCandidates';
 import type { Candidate } from '@/types/Candidate';
 
 import { HRFilters } from '@/components/HRFilters/HRFilters';
-import { CandidatesList } from '@/components/CandidatesList/CandidatesList';
+import { CandidatesList } from '@/components/CandidateList/CandidateList';
 import { PaginationControls } from '@/components/PaginationControls/PaginationControls';
 
 import {

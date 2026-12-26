@@ -36,6 +36,9 @@ export const HRDashboardContainer = styled.main`
 
 export const DashboardContent = styled.section`
   margin: 0 auto;
+  min-height: 90vh;
+  width: 100%;
+  max-width: 1200px;
   /* padding: 10px; */
   @media (min-width: ${tablet}) {
     width: 600px;

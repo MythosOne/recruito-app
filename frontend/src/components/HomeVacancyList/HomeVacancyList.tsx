@@ -9,7 +9,7 @@ import {
   VacancySectionTitle,
   VacancyListContainer,
   VacancyListItem,
-} from './VacancyList.styled';
+} from './HomeVacancyList.styled';
 
 const ITEMS_PER_PAGE = 6;
 
